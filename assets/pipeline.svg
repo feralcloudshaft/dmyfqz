@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="1000" height="470" rx="16" fill="#0f172a"/>
+  <text x="500" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#f8fafc">IME data pipeline</text>
+  <text x="500" y="60" text-anchor="middle" font-size="13" fill="#94a3b8">two independent tracks sharing one NIC / ISIC → IME sector classification · values in ₹ Crore</text>
+
+  <!-- Track labels -->
+  <text x="30" y="98" font-size="12" font-weight="700" fill="#38bdf8" letter-spacing="1.5">TRACK A · COMPANY FINANCIALS (CMIE)</text>
+  <text x="30" y="298" font-size="12" font-weight="700" fill="#f59e0b" letter-spacing="1.5">TRACK B · FOREIGN TRADE (TRADESTAT)</text>
+
+  <g font-size="14" text-anchor="middle" fill="#f8fafc">
+    <!-- Track A inputs -->
+    <rect x="30" y="112" width="170" height="44" rx="8" fill="#1e293b" stroke="#334155"/>
+    <text x="115" y="139" font-size="12" fill="#cbd5e1">ALL_NIC codes.xlsx</text>
+    <rect x="30" y="168" width="170" height="44" rx="8" fill="#1e293b" stroke="#334155"/>
+    <text x="115" y="195" font-size="12" fill="#cbd5e1">cpy_cin_code.dt (pipe)</text>
+
+    <rect x="250" y="122" width="190" height="80" rx="12" fill="#0c4a6e" stroke="#38bdf8" stroke-width="2"/>
+    <text x="345" y="152" font-weight="700" font-family="Consolas, monospace">combiner.py</text>
+    <text x="345" y="172" font-size="12" fill="#bae6fd">merge on company name</text>
+    <text x="345" y="189" font-size="12" fill="#bae6fd">filter --nic 10,11,12</text>
+
+    <rect x="490" y="122" width="210" height="80" rx="12" fill="#0c4a6e" stroke="#38bdf8" stroke-width="2"/>
+    <text x="595" y="152" font-weight="700" font-family="Consolas, monospace">filter_top_companies.py</text>
+    <text x="595" y="172" font-size="12" fill="#bae6fd">Top-N by Total / Products /</text>
+    <text x="595" y="189" font-size="12" fill="#bae6fd">Services, FY range, CSV cache</text>
+
+    <rect x="750" y="112" width="220" height="100" rx="12" fill="#1e293b" stroke="#38bdf8"/>
+    <text x="860" y="136" font-weight="700" font-size="11.5">&lt;Sector&gt;_FYxxxx-FYyyyy_topN.xlsx</text>
+    <text x="860" y="158" font-size="12" fill="#cbd5e1">• one sheet per FY</text>
+    <text x="860" y="176" font-size="12" fill="#cbd5e1">• Summary – All Years (YoY)</text>
+    <text x="860" y="194" font-size="12" fill="#cbd5e1">• NIC Summary</text>
+
+    <!-- Shared classification -->
+    <rect x="300" y="226" width="400" height="40" rx="20" fill="#14532d" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="500" y="251" font-size="13" fill="#dcfce7">11 IME manufacturing sectors · Pharmaceuticals as memo row</text>
+
+    <!-- Track B -->
+    <rect x="30" y="312" width="170" height="44" rx="8" fill="#1e293b" stroke="#334155"/>
+    <text x="115" y="339" font-size="12" fill="#cbd5e1">input/*Trade*.xlsx</text>
+    <rect x="30" y="368" width="170" height="44" rx="8" fill="#1e293b" stroke="#334155" stroke-dasharray="5 4"/>
+    <text x="115" y="395" font-size="12" fill="#cbd5e1">input/*Partner*.xlsx (opt.)</text>
+
+    <rect x="250" y="322" width="190" height="80" rx="12" fill="#78350f" stroke="#f59e0b" stroke-width="2"/>
+    <text x="345" y="350" font-weight="700" font-size="13" font-family="Consolas, monospace">hs_sector_mapper_vsc.py</text>
+    <text x="345" y="371" font-size="12" fill="#fde68a">6-digit HS → ISIC Rev.4</text>
+    <text x="345" y="388" font-size="12" fill="#fde68a">(2-digit) → IME sector</text>
+
+    <rect x="490" y="322" width="210" height="80" rx="12" fill="#78350f" stroke="#f59e0b" stroke-width="2"/>
+    <text x="595" y="352" font-weight="700">Multi-year aggregation</text>
+    <text x="595" y="372" font-size="12" fill="#fde68a">sector shares (%)</text>
+    <text x="595" y="389" font-size="12" fill="#fde68a">YoY growth (%)</text>
+
+    <rect x="750" y="302" width="220" height="136" rx="12" fill="#1e293b" stroke="#f59e0b"/>
+    <text x="860" y="326" font-weight="700" font-size="13">hs_sector_mapped_combined.xlsx</text>
+    <text x="860" y="348" font-size="12" fill="#cbd5e1">• Sector Summary</text>
+    <text x="860" y="366" font-size="12" fill="#cbd5e1">• Year-on-Year Trends</text>
+    <text x="860" y="384" font-size="12" fill="#cbd5e1">• ISIC Summary · HS Detail</text>
+    <text x="860" y="402" font-size="12" fill="#cbd5e1">• Partner Summary (opt.)</text>
+    <text x="860" y="420" font-size="12" fill="#cbd5e1">• Mapping Reference</text>
+  </g>
+
+  <g stroke="#64748b" stroke-width="2.2" fill="none">
+    <path d="M200,134 L225,134 L225,162 L246,162" marker-end="url(#a)"/>
+    <path d="M200,190 L225,190 L225,162" />
+    <line x1="440" y1="162" x2="486" y2="162" marker-end="url(#a)"/>
+    <text x="463" y="152" font-size="10" fill="#94a3b8" stroke="none" text-anchor="middle">.xlsx</text>
+    <line x1="700" y1="162" x2="746" y2="162" marker-end="url(#a)"/>
+    <path d="M200,334 L225,334 L225,362 L246,362" marker-end="url(#a)"/>
+    <path d="M200,390 L225,390 L225,362" />
+    <line x1="440" y1="362" x2="486" y2="362" marker-end="url(#a)"/>
+    <line x1="700" y1="362" x2="746" y2="362" marker-end="url(#a)"/>
+  </g>
+  <g stroke="#22c55e" stroke-width="1.5" stroke-dasharray="4 4" fill="none">
+    <line x1="345" y1="202" x2="345" y2="226"/>
+    <line x1="345" y1="266" x2="345" y2="322"/>
+  </g>
+</svg>
